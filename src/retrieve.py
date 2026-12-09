@@ -3,13 +3,14 @@
 CLI:   python src/retrieve.py "How many days of annual leave?"
        python src/retrieve.py            (interactive loop)
 """
+import os
 import sys
 
 import chromadb
 from chromadb.utils import embedding_functions
 
-DB_DIR = "./chroma_db"
-COLLECTION_NAME = "northstar_handbook"
+DB_DIR = os.environ.get("DB_DIR", "./chroma_db")
+COLLECTION_NAME = os.environ.get("COLLECTION_NAME", "northstar_handbook")
 
 _collection = None  # loaded once, so looping over 25 questions stays fast
 

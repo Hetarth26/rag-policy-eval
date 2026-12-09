@@ -2,6 +2,7 @@
 
 Run from the repo root:  python src/ingest.py
 """
+import os
 from pathlib import Path
 
 import chromadb
@@ -9,8 +10,9 @@ from chromadb.utils import embedding_functions
 from langchain_text_splitters import MarkdownHeaderTextSplitter
 
 DOCS_DIR = Path("data/documents")
-DB_DIR = "./chroma_db"
-COLLECTION_NAME = "northstar_handbook"
+DB_DIR = os.environ.get("DB_DIR", "./chroma_db")
+COLLECTION_NAME = os.environ.get("COLLECTION_NAME", "northstar_handbook")
+EXTRA_DOCS_DIR = os.environ.get("EXTRA_DOCS_DIR")  # optional: extra documents, e.g. adversarial ones
 
 
 def load_and_chunk(docs_dir: Path):
@@ -54,6 +56,9 @@ def main():
 
     print("1. Loading and chunking .txt files...")
     chunks = load_and_chunk(DOCS_DIR)
+    if EXTRA_DOCS_DIR:
+        chunks += load_and_chunk(Path(EXTRA_DOCS_DIR))
+        print(f"   (including extra documents from {EXTRA_DOCS_DIR})")
     print(f"   Created {len(chunks)} chunks from {len(txt_files)} files.")
 
     print("2. Initialising local embedding model & ChromaDB...")
