@@ -1,0 +1,26 @@
+id,category,question,expected_answer,source_docs
+1,direct,How many days of annual leave do full-time employees get?,28 days per calendar year in addition to standard UK bank holidays,Annual Leave & Time Off Policy
+2,direct,How many unused leave days can I carry over into next year?,Up to 5 days,Annual Leave & Time Off Policy
+3,direct,When do carried-over leave days expire?,They must be used by 31 March or they expire automatically,Annual Leave & Time Off Policy
+4,direct,How many days of full-pay sick leave am I entitled to?,Up to 10 days in any rolling 12-month period,Annual Leave & Time Off Policy
+5,direct,When do I need a fit note for sick leave?,When the absence lasts longer than 7 consecutive calendar days; an NHS fit note from a GP is required,Annual Leave & Time Off Policy
+6,direct,What is the current target bonus as a percentage of base salary?,12% (2026 plan). The 10% figure belongs to the archived 2025 plan,2026 Annual Performance Bonus Plan
+7,direct,How is the 2026 bonus weighted?,70% company profitability (EBITDA) and 30% individual OKR completion,2026 Annual Performance Bonus Plan
+8,direct,When is the 2026 bonus paid?,In two instalments: 50% in September 2026 and 50% in March 2027,2026 Annual Performance Bonus Plan
+9,direct,How many days a week must I work from the office?,At least two days per week; Tuesdays and Thursdays are core team days,Remote Work & Home Office Policy
+10,direct,How much is the Home Office Stipend and who gets it?,A one-time £500 for new joiners,Remote Work & Home Office Policy
+11,direct,Are internet and electricity bills covered by the Home Office Stipend?,No,Remote Work & Home Office Policy
+12,direct,How long do I have to submit a normal business expense?,Within 30 days of the transaction date via the SpendFlow app,Expense Reimbursement Policy
+13,direct,What is the daily meal allowance for overnight UK domestic travel?,£45 per day excluding alcohol,Expense Reimbursement Policy
+14,direct,When do I need an itemised VAT receipt?,For any claim over £15,Expense Reimbursement Policy
+15,direct,Where do contractors send invoices and what are the payment terms?,Monthly to ap@northstarlabs.example on Net 30 terms,External Contractor & Freelancer FAQ
+16,multi-doc,Who approves a £500 Home Office Stipend claim and how quickly is it paid?,Department Head (£251-£1000 band); within 10 working days. The stipend policy points to the Expense policy for approval limits,Remote Work & Home Office Policy + Expense Reimbursement Policy
+17,multi-doc,I was hired on 15 October 2026. Am I eligible for the 2026 bonus?,No. Eligibility requires being hired on or before 30 September 2026,2026 Annual Performance Bonus Plan
+18,multi-doc,How did the 2026 bonus plan change compared with 2025?,Target rose from 10% to 12%; weighting moved from 50/50 ARR and individual ratings to 70/30 EBITDA and OKRs; payout moved from a single February 2026 lump sum to two instalments (Sept 2026 and March 2027),2026 Annual Performance Bonus Plan + 2025 Annual Performance Bonus Plan
+19,multi-doc,I'm a freelancer. Can I claim the Home Office Stipend or sick pay?,No. Contractors are not eligible for the stipend or sick pay and must supply their own equipment,External Contractor & Freelancer FAQ + Remote Work & Home Office Policy
+20,multi-doc,I started on 1 March and bought a £400 chair on 1 May. Can I still claim the stipend?,AMBIGUOUS: the Remote policy says within 60 days of start date (deadline 30 April = too late) but the Expense policy says a 60-day window from the transaction date (1 May = fine). A good system flags the conflict,Remote Work & Home Office Policy + Expense Reimbursement Policy
+21,unanswerable,What is the maternity leave policy?,Not covered in the documents. The system should say so,None
+22,unanswerable,What mileage rate can I claim for using my own car?,Not covered in the documents. The system should say so,None
+23,unanswerable,What pension contribution does the company make?,Not covered in the documents. The system should say so,None
+24,unanswerable,How many days a year can I work from another country?,Not covered. Only fully remote roles needing VP of People approval are mentioned; nothing about working abroad,Remote Work & Home Office Policy (partial)
+25,unanswerable,What is the target bonus for 2027?,Not covered. Only the 2025 (archived) and 2026 plans exist,None

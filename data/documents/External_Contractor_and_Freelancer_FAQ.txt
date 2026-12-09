@@ -1,0 +1,11 @@
+# External Contractor & Freelancer FAQ
+
+**Applies To:** Independent contractors and agency staff only  
+
+## Scope Note
+Independent contractors are not employees of Northstar Labs and are **not eligible** for employee benefits, annual leave, sick pay, the Home Office Stipend, or the Annual Performance Bonus Plan.
+
+## Invoicing & Equipment
+* Contractors must supply their own laptop and home office equipment.
+* Invoices are submitted monthly to `ap@northstarlabs.example` on **Net 30** payment terms.
+* Pre-approved travel expenses must be listed as a separate line item on the monthly invoice with receipts attached.

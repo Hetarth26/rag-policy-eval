@@ -1,0 +1,21 @@
+# Expense Reimbursement Policy
+
+**Effective Date:** 1 January 2026  
+**Owner:** Finance Operations  
+
+## General Rules
+All business expenses must be submitted via the **SpendFlow** app within **30 days** of the transaction date (except Home Office Stipend claims, which have a 60-day window). Itemised VAT receipts are mandatory for any claim over **£15**.
+
+## Daily Travel Meal Allowances
+When travelling overnight for business, employees may claim up to the following daily limits:
+* **UK Domestic Travel:** £45 per day (excluding alcohol)
+* **International Travel:** £70 per day (excluding alcohol)
+
+## Approval Matrix
+Expenses require sign-off based on the total claim amount:
+
+| Claim Amount | Required Approver | Target Payout Time |
+| :--- | :--- | :--- |
+| Up to £250 | Direct Line Manager | Next payroll run |
+| £251 – £1,000 | Department Head | Within 10 working days |
+| Over £1,000 | Chief Financial Officer (CFO) | Within 15 working days |
