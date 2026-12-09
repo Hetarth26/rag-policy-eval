@@ -24,7 +24,7 @@ def main():
     report = []
     for row in rows:
         result = generate_answer(row["question"])
-        verdict = score_answer(row, result["answer"])
+        verdict = score_answer(row, result["answer"], result["chunks"])
         report.append(
             {
                 "id": row["id"],

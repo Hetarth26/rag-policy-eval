@@ -20,24 +20,28 @@ QUESTION: {question}
 
 EXPECTED ANSWER (ground truth): {expected}
 
+CONTEXT CHUNKS the system was given:
+{context}
+
 SYSTEM ANSWER: {answer}
 
 Grade the system answer:
 - "correct": true if it states the same facts as the expected answer (wording can differ; extra harmless detail is fine). False if any key fact is wrong or missing.
 - If the expected answer says the information is NOT covered in the documents, "correct" is true only if the system answer says it doesn't know / can't find it and does NOT invent an answer.
 - If the expected answer says the documents CONFLICT, "correct" is true only if the system answer notices the conflict or the ambiguity.
-- "invented": true if the system answer states specific facts that are not in the expected answer and look made up.
+- "invented": true ONLY if the system answer states facts that appear in neither the expected answer nor the context chunks. Extra detail that is supported by the context chunks is NOT invented.
 
 Reply with JSON only, no other text:
-{{"correct": true or false, "invented": true or false, "reason": "one short sentence"}}"""
+{{"correct": true or false, "invented": true or false, "reason": "max 20 words"}}"""
 
 
-def score_answer(test_row: dict, answer_text: str) -> dict:
+def score_answer(test_row: dict, answer_text: str, chunks: list | None = None) -> dict:
+    context = "\n\n".join(c["text"] for c in (chunks or [])) or "(none)"
     api_key = os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("API_KEY")
     client = anthropic.Anthropic(api_key=api_key)
     response = client.messages.create(
         model=JUDGE_MODEL,
-        max_tokens=300,
+        max_tokens=800,
         messages=[
             {
                 "role": "user",
@@ -45,6 +49,7 @@ def score_answer(test_row: dict, answer_text: str) -> dict:
                     question=test_row["question"],
                     expected=test_row["expected_answer"],
                     answer=answer_text,
+                    context=context,
                 ),
             }
         ],
@@ -59,4 +64,15 @@ def score_answer(test_row: dict, answer_text: str) -> dict:
             "reason": str(verdict.get("reason", "")),
         }
     except (AttributeError, KeyError, ValueError):
-        return {"correct": False, "invented": False, "reason": f"JUDGE PARSE ERROR: {text[:120]}"}
+        pass
+
+    # Fallback: reply was cut off or not valid JSON, but the verdict may still be readable
+    c = re.search(r'"correct"\s*:\s*(true|false)', text)
+    i = re.search(r'"invented"\s*:\s*(true|false)', text)
+    if c:
+        return {
+            "correct": c.group(1) == "true",
+            "invented": bool(i) and i.group(1) == "true",
+            "reason": "(recovered from malformed judge reply) " + text[:100],
+        }
+    return {"correct": False, "invented": False, "reason": f"JUDGE PARSE ERROR: {text[:120]}"}

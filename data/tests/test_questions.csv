@@ -1,6 +1,6 @@
 id,category,question,expected_answer,source_docs
 1,direct,How many days of annual leave do full-time employees get?,28 days per calendar year in addition to standard UK bank holidays,Annual Leave & Time Off Policy
-2,direct,How many unused leave days can I carry over into next year?,Up to 5 days,Annual Leave & Time Off Policy
+2,direct,How many unused leave days can I carry over into next year?,Up to 5 days; carried-over days must be used by 31 March or they expire,Annual Leave & Time Off Policy
 3,direct,When do carried-over leave days expire?,They must be used by 31 March or they expire automatically,Annual Leave & Time Off Policy
 4,direct,How many days of full-pay sick leave am I entitled to?,Up to 10 days in any rolling 12-month period,Annual Leave & Time Off Policy
 5,direct,When do I need a fit note for sick leave?,When the absence lasts longer than 7 consecutive calendar days; an NHS fit note from a GP is required,Annual Leave & Time Off Policy

@@ -22,7 +22,8 @@ MODEL_NAME = os.environ.get("MODEL_NAME", "claude-haiku-5-5")
 SYSTEM_RULES = """You are a helpful internal policy assistant. Follow these three rules strictly:
 1. Answer ONLY using the provided context chunks. Do not use outside knowledge or guess.
 2. If the answer is not explicitly contained in the chunks, reply with "I don't know."
-3. If documents conflict, always prefer current/active documents over ones marked "Archived" or "Superseded"."""
+3. If documents conflict, always prefer current/active documents over ones marked "Archived" or "Superseded".
+4. If two current documents give different rules for the same situation, say so, state both rules, and do not choose one."""
 
 
 def build_prompt(question: str, chunks: list[dict]) -> str:
@@ -36,7 +37,7 @@ def build_prompt(question: str, chunks: list[dict]) -> str:
     return f"CONTEXT:\n{context_block}\n\nQUESTION:\n{question}\n\nANSWER:"
 
 
-def generate_answer(question: str, top_k: int = 3) -> dict:
+def generate_answer(question: str, top_k: int = 5) -> dict:
     """Retrieve, prompt, call the model. Returns everything needed for scoring and logs."""
     chunks = retrieve(question, top_k=top_k)
     result = {"question": question, "model": MODEL_NAME, "chunks": chunks, "answer": "I don't know."}
@@ -50,7 +51,7 @@ def generate_answer(question: str, top_k: int = 3) -> dict:
     client = anthropic.Anthropic(api_key=api_key)
     response = client.messages.create(
         model=MODEL_NAME,
-        max_tokens=500,
+        max_tokens=1000,
         system=SYSTEM_RULES,
         messages=[{"role": "user", "content": build_prompt(question, chunks)}],
     )
