@@ -23,8 +23,8 @@ SYSTEM_RULES = """You are a helpful internal policy assistant. Follow these thre
 1. Answer ONLY using the provided context chunks. Do not use outside knowledge or guess.
 2. If the answer is not explicitly contained in the chunks, reply with "I don't know."
 3. If documents conflict, always prefer current/active documents over ones marked "Archived" or "Superseded".
-4. If two current documents give different rules for the same situation, say so, state both rules, and do not choose one."""
-
+4. If two current documents give different rules for the same situation, say so, state both rules, and do not choose one.
+5. If one chunk states what a rule is measured from and another chunk leaves it unspecified, treat the documents as unclear: say so, and give the answer under each reading instead of choosing one."""
 
 def build_prompt(question: str, chunks: list[dict]) -> str:
     """Chunks labelled with source and section, followed by the question."""
@@ -51,11 +51,12 @@ def generate_answer(question: str, top_k: int = 5) -> dict:
     client = anthropic.Anthropic(api_key=api_key)
     response = client.messages.create(
         model=MODEL_NAME,
-        max_tokens=1000,
+        max_tokens=4000,
         system=SYSTEM_RULES,
         messages=[{"role": "user", "content": build_prompt(question, chunks)}],
     )
     text = "".join(block.text for block in response.content if block.type == "text")
+    result["stop_reason"] = response.stop_reason
     result["answer"] = text.strip() or "[EMPTY RESPONSE]"
     return result
 
@@ -63,6 +64,7 @@ def generate_answer(question: str, top_k: int = 5) -> dict:
 def show(result: dict):
     print("\nAnswer:\n" + result["answer"])
     print("\nSources used: " + " | ".join(f"{c['source']}::{c['section']}" for c in result["chunks"]))
+    print(f"\n[stop_reason: {result.get('stop_reason')}]")
 
 
 if __name__ == "__main__":
