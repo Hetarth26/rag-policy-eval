@@ -14,3 +14,4 @@ vector_store/
 # keep run logs out of git except the summary tables you choose to publish
 runs/*
 !runs/.gitkeep
+chroma_db/
